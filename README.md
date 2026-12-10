@@ -1,13 +1,6 @@
 # AI-Based Resume Screening and Job Recommendation Platform
 
-A production-grade, full-stack AI platform for automated resume screening, competency extraction, ATS compatibility scoring, and intelligent job recommendation based on the research paper:
 
-> **"AI-Based Resume Screening and Job Recommendation"**  
-> *Nakul Jain & Mannat Pal* (Chitkara University, Rajpura, Punjab, India)  
-> *Indian Journal of Computer Science and Technology*, Volume 5, Issue 1, pp. 649–655, 2026.  
-> DOI: [10.59256/indjcst.20260501077](https://www.doi.org/10.59256/indjcst.20260501077)
-
----
 
 ## 🚀 Key Features
 
