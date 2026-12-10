@@ -1,0 +1,27 @@
+EMILY ZHANG
+Senior Python Backend Developer
+Email: emily.zhang@example.com | New York, NY | GitHub: github.com/emilyzhang-py
+
+PROFESSIONAL SUMMARY
+Senior Python Software Engineer with 6+ years of expertise designing scalable backend microservices, RESTful APIs, and asynchronous message processors using Python, FastAPI, Django, Flask, and PostgreSQL. Experienced with Celery task queues, Redis in-memory caching, Docker containerization, and writing robust test suites with PyTest.
+
+TECHNICAL SKILLS
+- Languages & Frameworks: Python 3.11+, FastAPI, Django REST Framework, Flask, Asyncio, Pydantic, SQLAlchemy, Alembic
+- Databases & Caching: PostgreSQL, Redis, MongoDB, SQLite
+- Messaging & Asynchronous Tasks: Celery, RabbitMQ, Kafka
+- DevOps & Tools: Docker, Docker Compose, Git, Linux, GitHub Actions, Postman, PyTest
+
+PROFESSIONAL EXPERIENCE
+Senior Python Engineer | Fintech Nexus | 2022 – Present
+- Architected high-performance asynchronous REST APIs using FastAPI and Pydantic, processing 8M daily financial requests with sub-50ms latency.
+- Implemented background distributed task scheduling with Celery and Redis to handle periodic billing, statement generation, and email notifications.
+- Enhanced database query execution speed by 40% through SQLAlchemy query optimization, composite indexing, and connection pooling.
+- Authored extensive unit and integration tests using PyTest and Factory Boy, maintaining 94% test code coverage.
+
+Python Developer | WebLogic Solutions | 2019 – 2022
+- Built custom REST APIs and database models using Django and PostgreSQL for a B2B SaaS analytics platform.
+- Integrated JWT authentication and granular permissions middleware.
+- Built automated web scrapers and data ingestion pipelines utilizing BeautifulSoup and asyncio.
+
+EDUCATION
+- Bachelor of Science in Software Engineering | Columbia University, 2019

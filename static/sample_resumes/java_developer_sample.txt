@@ -1,0 +1,34 @@
+ROHIT SHARMA
+Lead Java Full Stack Developer
+Email: rohit.sharma@example.com | Phone: +91-98765-43210 | Bangalore, India
+LinkedIn: linkedin.com/in/rohit-sharma-java | GitHub: github.com/rohitsharma-dev
+
+PROFESSIONAL SUMMARY
+Accomplished Lead Java Developer with 8+ years of experience architecting high-throughput, low-latency enterprise microservices and distributed backend systems. In-depth proficiency with Java 17, Spring Boot, Spring Cloud, Hibernate ORM, and Apache Kafka. Proven leader in modernizing legacy monolithic architectures into cloud-native microservices with Docker, Kubernetes, and PostgreSQL.
+
+CORE COMPETENCIES & TECHNICAL SKILLS
+- Backend Technologies: Java (8/11/17), J2EE, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Microservices, REST APIs, GraphQL
+- Distributed Systems & Messaging: Apache Kafka, RabbitMQ, Redis, gRPC, Multithreading, Concurrency
+- Databases: PostgreSQL, MySQL, Oracle 19c, MongoDB, Liquibase
+- Build, CI/CD & Cloud: Maven, Gradle, Docker, Kubernetes, AWS, Jenkins, Git, SonarQube
+- Testing: JUnit 5, Mockito, Testcontainers, Postman
+
+PROFESSIONAL EXPERIENCE
+
+Lead Java Engineer | FinTech Innovations Ltd | 2021 – Present
+- Architected and led the migration of a core banking transaction engine from monolithic Java EE to Spring Boot microservices, processing 15,000+ transactions per second with 99.99% uptime.
+- Integrated Apache Kafka for event-driven decoupled asynchronous messaging between billing, notification, and fraud assessment microservices.
+- Optimized database indexing and Hibernate JPA queries, reducing API latency from 450ms to 78ms.
+- Mentored a team of 8 backend engineers, established rigorous code review standards, and maintained 90%+ JUnit unit test coverage with Mockito.
+
+Senior Java Developer | Global Enterprise Tech | 2017 – 2021
+- Developed RESTful API endpoints for multi-tenant SaaS supply chain software using Java, Spring Boot, and PostgreSQL.
+- Implemented secure role-based access control (RBAC) and OAuth2 / JWT authentication filters.
+- Built automated continuous integration pipelines with Jenkins, Maven, and Docker.
+
+EDUCATION
+- Bachelor of Technology (B.Tech) in Information Technology | National Institute of Technology (NIT), 2017
+
+KEY PROJECTS
+- Cloud Payment Gateway Service: High-reliability payment orchestration microservice integrated with Stripe and Razorpay using Java and Spring Boot.
+- Real-time Inventory Tracker: Event-sourced microservice utilizing Kafka, Redis cache, and Spring Data JPA.

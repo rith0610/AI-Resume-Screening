@@ -1,0 +1,31 @@
+SARAH JENKINS
+Senior DevOps & Cloud Infrastructure Engineer
+Email: s.jenkins@example.com | Austin, TX | LinkedIn: linkedin.com/in/sarah-devops
+
+PROFESSIONAL SUMMARY
+Senior Cloud DevOps Engineer with 7 years of hands-on experience designing and operating resilient, secure multi-region cloud infrastructures on AWS and Kubernetes. Expert in Infrastructure as Code (IaC) using Terraform, building enterprise-grade CI/CD pipelines with Jenkins and GitLab CI, and container orchestration using Docker and Helm. Champion of GitOps, Site Reliability Engineering (SRE), and zero-downtime blue/green deployment architectures.
+
+CORE SKILLS
+- Cloud Platforms: AWS (EKS, EC2, S3, RDS, IAM, VPC, CloudWatch, Route53), Azure
+- Containers & Orchestration: Docker, Kubernetes, Helm, ArgoCD, Docker Compose
+- Infrastructure as Code & Config: Terraform, Ansible, CloudFormation, Terragrunt
+- CI/CD Automation: Jenkins, GitLab CI, GitHub Actions, SonarQube, Maven
+- Monitoring & Observability: Prometheus, Grafana, ELK Stack, Datadog
+- Scripting & OS: Linux / Unix, Bash, Python, Git
+
+EXPERIENCE
+Senior DevOps Engineer | CloudScale Systems | 2021 – Present
+- Designed and maintained production AWS EKS clusters hosting 120+ microservices serving 4M active users.
+- Automated complete multi-account AWS infrastructure deployments using reusable Terraform modules and GitOps with ArgoCD.
+- Built automated GitHub Actions CI/CD pipelines that reduced average build and deployment time by 60%.
+- Configured real-time cluster telemetry, alerting, and Grafana dashboards with Prometheus, achieving MTTR reduction of 45%.
+
+DevOps Engineer | StratoSphere Tech | 2018 – 2021
+- Standardized Docker images for development and staging environments, eliminating configuration drift across 20+ teams.
+- Implemented automated Ansible playbooks for zero-downtime server patching and security compliance.
+- Reduced monthly AWS cloud infrastructure expenditure by 32% through auto-scaling policies, spot instance integration, and right-sizing analysis.
+
+EDUCATION & CERTIFICATIONS
+- B.S. in Computer Engineering | University of Texas at Austin, 2018
+- AWS Certified DevOps Engineer – Professional
+- Certified Kubernetes Administrator (CKA)

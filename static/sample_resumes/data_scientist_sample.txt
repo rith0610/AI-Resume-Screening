@@ -1,0 +1,38 @@
+ALEXANDER CHEN
+Senior Data Scientist & Machine Learning Engineer
+Email: alex.chen@example.com | Phone: +1-555-019-2834 | San Francisco, CA
+LinkedIn: linkedin.com/in/alexchen-ml | GitHub: github.com/alexchen-ai
+
+PROFESSIONAL SUMMARY
+Highly analytical and results-driven Senior Data Scientist with 6+ years of hands-on experience designing, training, and deploying scalable machine learning models and NLP pipelines in production. Proven track record of optimizing customer churn predictions by 28% and building automated recommendation engines using Python, Scikit-learn, TensorFlow, and PyTorch. Expert in exploratory data analysis (EDA), statistical modeling, and deploying models to AWS cloud environments.
+
+TECHNICAL SKILLS
+- Programming & Frameworks: Python, R, SQL, C++, Scikit-learn, TensorFlow, PyTorch, Pandas, NumPy, SciPy
+- Machine Learning & AI: Natural Language Processing (NLP), Deep Learning, Supervised & Unsupervised Learning, Feature Engineering, Random Forest, XGBoost, SVM, Time Series Forecasting
+- Data Visualization & Tools: Matplotlib, Seaborn, Tableau, Power BI, Jupyter Notebooks
+- Cloud & Big Data: AWS (S3, SageMaker, EC2), Docker, Git, CI/CD, Apache Spark, Snowflake
+
+PROFESSIONAL EXPERIENCE
+
+Senior Data Scientist | CloudMetrics AI | 2022 – Present
+- Architected and deployed an end-to-end NLP-based customer sentiment and ticket classification pipeline using Scikit-learn and Transformer models, reducing manual support triage time by 42%.
+- Built high-accuracy predictive customer lifetime value (LTV) models leveraging Random Forest and Gradient Boosting algorithms over 15M+ transaction records.
+- Spearheaded A/B testing frameworks and experimental design, delivering statistically significant conversion rate improvements (+14%).
+- Automated weekly KPI data visualization dashboards using Python, Matplotlib, and Tableau for executive decision-makers.
+
+Data Scientist | DataVanguard Analytics | 2019 – 2022
+- Conducted exploratory data analysis and feature engineering on structured and unstructured clinical datasets, identifying key risk factors using Logistic Regression and SVM.
+- Designed automated ETL and feature store pipelines in Python and SQL, cutting model feature extraction time by 35%.
+- Collaborated with cross-functional engineering teams to containerize ML models into Docker microservices deployed via AWS SageMaker.
+
+EDUCATION
+- Master of Science in Data Science | University of California, Berkeley (2019)
+- Bachelor of Science in Computer Science & Statistics | University of Washington (2017)
+
+PROJECTS
+- Autonomous Resume Screening Pipeline: Built an NLP and TF-IDF classification engine capable of ranking 5,000+ candidate resumes with 96% accuracy.
+- Real-Time Fraud Detection Engine: Designed deep learning anomaly detection architecture using PyTorch and Kafka streaming.
+
+CERTIFICATIONS
+- AWS Certified Machine Learning – Specialty (2023)
+- TensorFlow Developer Certified (Google)
