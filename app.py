@@ -24,7 +24,9 @@ def index():
 @app.route('/health', methods=['GET'])
 def health_check():
     """Lightweight health check endpoint for Render and UptimeRobot."""
-    return jsonify({"status": "ok", "models_loaded": len(engine.models)}), 200
+    ready = engine.vectorizer is not None and len(engine.models) == 4
+    status_code = 200 if ready else 503
+    return jsonify({"status": "ok" if ready else "error", "models_loaded": len(engine.models)}), status_code
 
 @app.route('/api/metadata', methods=['GET'])
 def get_metadata():

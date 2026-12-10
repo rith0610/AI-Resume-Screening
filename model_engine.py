@@ -52,7 +52,22 @@ class ResumeScreeningEngine:
         self.load_models()
         
     def load_models(self):
-        """Load trained models, vectorizer, and metadata."""
+        """Load trained models, vectorizer, and metadata; rebuild from dataset if unpickling fails."""
+        self.vectorizer = None
+        self.label_encoder = None
+        self.models = {}
+        self.metadata = {}
+        self.categories = {}
+
+        metadata_path = os.path.join(self.models_dir, "metadata.json")
+        if os.path.exists(metadata_path):
+            try:
+                with open(metadata_path, "r", encoding="utf-8") as f:
+                    self.metadata = json.load(f)
+                self.categories = self.metadata.get("categories", {})
+            except Exception as e:
+                print(f"Error loading metadata.json: {e}")
+
         try:
             self.vectorizer = joblib.load(os.path.join(self.models_dir, "tfidf_vectorizer.joblib"))
             self.label_encoder = joblib.load(os.path.join(self.models_dir, "label_encoder.joblib"))
@@ -62,16 +77,68 @@ class ResumeScreeningEngine:
                 "Logistic Regression": joblib.load(os.path.join(self.models_dir, "lr_model.joblib")),
                 "Decision Tree": joblib.load(os.path.join(self.models_dir, "dt_model.joblib")),
             }
-            with open(os.path.join(self.models_dir, "metadata.json"), "r") as f:
-                self.metadata = json.load(f)
-            self.categories = self.metadata["categories"]
             print("ResumeScreeningEngine successfully loaded all models and metadata.")
         except Exception as e:
-            print(f"Error loading models: {e}")
-            self.vectorizer = None
-            self.models = {}
-            self.metadata = {}
-            self.categories = {}
+            print(f"Warning: could not unpickle prebuilt models ({e}). Rebuilding from dataset CSV...")
+            self._rebuild_models_from_dataset()
+
+    def _rebuild_models_from_dataset(self):
+        """Train and persist classifiers from models/resumes_dataset.csv for the current scikit-learn version."""
+        import pandas as pd
+        from sklearn.model_selection import train_test_split
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.svm import LinearSVC
+        from sklearn.calibration import CalibratedClassifierCV
+        from sklearn.ensemble import RandomForestClassifier
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.tree import DecisionTreeClassifier
+        from sklearn.preprocessing import LabelEncoder
+
+        csv_path = os.path.join(self.models_dir, "resumes_dataset.csv")
+        if not os.path.exists(csv_path):
+            print(f"Error: dataset file not found at {csv_path}")
+            return
+
+        df = pd.read_csv(csv_path)
+        X = df["cleaned_text"].fillna("")
+        y = df["category"]
+
+        label_encoder = LabelEncoder()
+        y_encoded = label_encoder.fit_transform(y)
+
+        X_train, _, y_train, _ = train_test_split(
+            X, y_encoded, test_size=0.20, random_state=42, stratify=y_encoded
+        )
+
+        vectorizer = TfidfVectorizer(
+            sublinear_tf=True,
+            stop_words="english",
+            max_features=3500,
+            ngram_range=(1, 2),
+        )
+        X_train_vec = vectorizer.fit_transform(X_train)
+
+        models = {
+            "Support Vector Machine": CalibratedClassifierCV(LinearSVC(random_state=42, max_iter=2000)),
+            "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
+            "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
+            "Decision Tree": DecisionTreeClassifier(random_state=42, max_depth=15),
+        }
+        for model in models.values():
+            model.fit(X_train_vec, y_train)
+
+        self.vectorizer = vectorizer
+        self.label_encoder = label_encoder
+        self.models = models
+
+        os.makedirs(self.models_dir, exist_ok=True)
+        joblib.dump(vectorizer, os.path.join(self.models_dir, "tfidf_vectorizer.joblib"))
+        joblib.dump(label_encoder, os.path.join(self.models_dir, "label_encoder.joblib"))
+        joblib.dump(models["Support Vector Machine"], os.path.join(self.models_dir, "svm_model.joblib"))
+        joblib.dump(models["Random Forest"], os.path.join(self.models_dir, "rf_model.joblib"))
+        joblib.dump(models["Logistic Regression"], os.path.join(self.models_dir, "lr_model.joblib"))
+        joblib.dump(models["Decision Tree"], os.path.join(self.models_dir, "dt_model.joblib"))
+        print("ResumeScreeningEngine rebuilt and saved all models for current scikit-learn version.")
 
     @staticmethod
     def extract_text_from_pdf(pdf_bytes_or_path) -> str:
