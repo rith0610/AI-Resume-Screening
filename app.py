@@ -21,6 +21,11 @@ def index():
     """Render the main single page application."""
     return render_template('index.html', metadata=engine.metadata)
 
+@app.route('/health', methods=['GET'])
+def health_check():
+    """Lightweight health check endpoint for Render and UptimeRobot."""
+    return jsonify({"status": "ok", "models_loaded": len(engine.models)}), 200
+
 @app.route('/api/metadata', methods=['GET'])
 def get_metadata():
     """Return model benchmark metrics, categories, and research information."""
@@ -165,5 +170,6 @@ def get_sample_resume(name):
     return jsonify({"name": name, "content": content})
 
 if __name__ == '__main__':
-    print("Starting AI Resume Screening Platform on http://127.0.0.1:5000 ...")
-    app.run(host='127.0.0.1', port=5000, debug=False)
+    port = int(os.environ.get('PORT', 5000))
+    print(f"Starting AI Resume Screening Platform on http://127.0.0.1:{port} ...")
+    app.run(host='0.0.0.0', port=port, debug=False)

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.sf/
+.DS_Store
+Thumbs.db
+ai_based_resume_screening_and_job_recommendation.pdf

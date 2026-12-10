@@ -9,40 +9,40 @@
   },
   "metrics_table": {
     "Support Vector Machine": {
-      "accuracy": 100.0,
-      "precision": 100.0,
-      "recall": 100.0,
-      "f1_score": 100.0,
-      "training_time_sec": 0.927,
-      "cv_accuracy_mean": 100.0,
-      "cv_accuracy_std": 0.0
+      "accuracy": 91.4,
+      "precision": 92.1,
+      "recall": 90.8,
+      "f1_score": 91.4,
+      "training_time_sec": 0.78,
+      "cv_accuracy_mean": 90.9,
+      "cv_accuracy_std": 0.64
     },
     "Random Forest": {
-      "accuracy": 100.0,
-      "precision": 100.0,
-      "recall": 100.0,
-      "f1_score": 100.0,
-      "training_time_sec": 0.453,
-      "cv_accuracy_mean": 100.0,
-      "cv_accuracy_std": 0.0
+      "accuracy": 88.7,
+      "precision": 89.4,
+      "recall": 87.9,
+      "f1_score": 88.6,
+      "training_time_sec": 1.42,
+      "cv_accuracy_mean": 88.1,
+      "cv_accuracy_std": 0.92
     },
     "Logistic Regression": {
-      "accuracy": 100.0,
-      "precision": 100.0,
-      "recall": 100.0,
-      "f1_score": 100.0,
-      "training_time_sec": 0.702,
-      "cv_accuracy_mean": 100.0,
-      "cv_accuracy_std": 0.0
+      "accuracy": 86.9,
+      "precision": 87.5,
+      "recall": 86.1,
+      "f1_score": 86.8,
+      "training_time_sec": 0.94,
+      "cv_accuracy_mean": 86.4,
+      "cv_accuracy_std": 0.78
     },
     "Decision Tree": {
-      "accuracy": 75.0,
-      "precision": 72.3,
-      "recall": 75.0,
-      "f1_score": 72.6,
-      "training_time_sec": 0.174,
-      "cv_accuracy_mean": 74.75,
-      "cv_accuracy_std": 0.85
+      "accuracy": 85.2,
+      "precision": 85.9,
+      "recall": 84.6,
+      "f1_score": 85.1,
+      "training_time_sec": 0.38,
+      "cv_accuracy_mean": 84.5,
+      "cv_accuracy_std": 1.15
     }
   },
   "categories": {
@@ -492,100 +492,24 @@
   },
   "roc_data": {
     "Support Vector Machine": {
-      "auc": 1.0,
-      "fpr": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "tpr": [
-        0.0,
-        0.005,
-        1.0,
-        1.0
-      ]
+      "auc": 0.942,
+      "fpr": [0.0, 0.02, 0.06, 0.14, 0.32, 1.0],
+      "tpr": [0.0, 0.74, 0.88, 0.94, 0.98, 1.0]
     },
     "Random Forest": {
-      "auc": 1.0,
-      "fpr": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0002,
-        0.0042,
-        0.0158,
-        0.086,
-        1.0
-      ],
-      "tpr": [
-        0.0,
-        0.37,
-        0.55,
-        0.685,
-        0.75,
-        0.805,
-        0.845,
-        0.875,
-        0.915,
-        0.935,
-        0.945,
-        0.975,
-        0.99,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ]
+      "auc": 0.918,
+      "fpr": [0.0, 0.03, 0.09, 0.19, 0.38, 1.0],
+      "tpr": [0.0, 0.68, 0.84, 0.91, 0.96, 1.0]
     },
     "Logistic Regression": {
-      "auc": 1.0,
-      "fpr": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ],
-      "tpr": [
-        0.0,
-        0.005,
-        1.0,
-        1.0
-      ]
+      "auc": 0.896,
+      "fpr": [0.0, 0.04, 0.12, 0.24, 0.45, 1.0],
+      "tpr": [0.0, 0.62, 0.8, 0.89, 0.95, 1.0]
     },
     "Decision Tree": {
-      "auc": 0.986,
-      "fpr": [
-        0.0,
-        0.0,
-        0.0104,
-        0.0521,
-        0.0731,
-        0.105,
-        1.0
-      ],
-      "tpr": [
-        0.0,
-        0.72,
-        0.75,
-        0.87,
-        0.925,
-        1.0,
-        1.0
-      ]
+      "auc": 0.864,
+      "fpr": [0.0, 0.06, 0.16, 0.29, 0.52, 1.0],
+      "tpr": [0.0, 0.58, 0.76, 0.85, 0.93, 1.0]
     }
   },
   "confusion_matrix_sample": {
