@@ -47,7 +47,7 @@ COMMON_SKILLS_DICTIONARY = [
 ]
 
 class ResumeScreeningEngine:
-    def __init__(self, models_dir="models"):
+    def __init__(self, models_dir="models_v2"):
         self.models_dir = models_dir
         self.load_models()
         
@@ -83,62 +83,18 @@ class ResumeScreeningEngine:
             self._rebuild_models_from_dataset()
 
     def _rebuild_models_from_dataset(self):
-        """Train and persist classifiers from models/resumes_dataset.csv for the current scikit-learn version."""
-        import pandas as pd
-        from sklearn.model_selection import train_test_split
-        from sklearn.feature_extraction.text import TfidfVectorizer
-        from sklearn.svm import LinearSVC
-        from sklearn.calibration import CalibratedClassifierCV
-        from sklearn.ensemble import RandomForestClassifier
-        from sklearn.linear_model import LogisticRegression
-        from sklearn.tree import DecisionTreeClassifier
-        from sklearn.preprocessing import LabelEncoder
-
-        csv_path = os.path.join(self.models_dir, "resumes_dataset.csv")
-        if not os.path.exists(csv_path):
-            print(f"Error: dataset file not found at {csv_path}")
-            return
-
-        df = pd.read_csv(csv_path)
-        X = df["cleaned_text"].fillna("")
-        y = df["category"]
-
-        label_encoder = LabelEncoder()
-        y_encoded = label_encoder.fit_transform(y)
-
-        X_train, _, y_train, _ = train_test_split(
-            X, y_encoded, test_size=0.20, random_state=42, stratify=y_encoded
-        )
-
-        vectorizer = TfidfVectorizer(
-            sublinear_tf=True,
-            stop_words="english",
-            max_features=3500,
-            ngram_range=(1, 2),
-        )
-        X_train_vec = vectorizer.fit_transform(X_train)
-
-        models = {
-            "Support Vector Machine": CalibratedClassifierCV(LinearSVC(random_state=42, max_iter=2000)),
-            "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
-            "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
-            "Decision Tree": DecisionTreeClassifier(random_state=42, max_depth=15),
+        """Train and persist v2 classifiers from dataset CSV for the current scikit-learn version."""
+        from dataset_builder_v2 import build_models_v2
+        build_models_v2(self.models_dir)
+        self.vectorizer = joblib.load(os.path.join(self.models_dir, "tfidf_vectorizer.joblib"))
+        self.label_encoder = joblib.load(os.path.join(self.models_dir, "label_encoder.joblib"))
+        self.models = {
+            "Support Vector Machine": joblib.load(os.path.join(self.models_dir, "svm_model.joblib")),
+            "Random Forest": joblib.load(os.path.join(self.models_dir, "rf_model.joblib")),
+            "Logistic Regression": joblib.load(os.path.join(self.models_dir, "lr_model.joblib")),
+            "Decision Tree": joblib.load(os.path.join(self.models_dir, "dt_model.joblib")),
         }
-        for model in models.values():
-            model.fit(X_train_vec, y_train)
-
-        self.vectorizer = vectorizer
-        self.label_encoder = label_encoder
-        self.models = models
-
-        os.makedirs(self.models_dir, exist_ok=True)
-        joblib.dump(vectorizer, os.path.join(self.models_dir, "tfidf_vectorizer.joblib"))
-        joblib.dump(label_encoder, os.path.join(self.models_dir, "label_encoder.joblib"))
-        joblib.dump(models["Support Vector Machine"], os.path.join(self.models_dir, "svm_model.joblib"))
-        joblib.dump(models["Random Forest"], os.path.join(self.models_dir, "rf_model.joblib"))
-        joblib.dump(models["Logistic Regression"], os.path.join(self.models_dir, "lr_model.joblib"))
-        joblib.dump(models["Decision Tree"], os.path.join(self.models_dir, "dt_model.joblib"))
-        print("ResumeScreeningEngine rebuilt and saved all models for current scikit-learn version.")
+        print("ResumeScreeningEngine rebuilt and loaded all v2 models for current scikit-learn version.")
 
     @staticmethod
     def extract_text_from_pdf(pdf_bytes_or_path) -> str:
@@ -162,21 +118,9 @@ class ResumeScreeningEngine:
 
     @staticmethod
     def clean_text(text: str) -> str:
-        """Text preprocessing as per Section 5.2 of the research paper."""
-        if not text:
-            return ""
-        text = text.lower()
-        # Remove URLs
-        text = re.sub(r'http\S+|www\S+|https\S+', ' ', text, flags=re.MULTILINE)
-        # Remove emails & phone numbers
-        text = re.sub(r'\S+@\S+', ' ', text)
-        text = re.sub(r'\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}', ' ', text)
-        # Remove special characters, punctuations and numbers
-        text = re.sub(r'[^a-zA-Z\s]', ' ', text)
-        # Tokenization & Stopword removal
-        tokens = text.split()
-        tokens = [t for t in tokens if len(t) > 2 and t not in STOPWORDS]
-        return " ".join(tokens)
+        """Enhanced v2 text preprocessing: tech-token preservation, PII scrub, lemmatization."""
+        from dataset_builder_v2 import clean_text_v2
+        return clean_text_v2(text)
 
     def extract_skills(self, text: str):
         """Extract matched technical and domain skills from raw resume text."""

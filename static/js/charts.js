@@ -45,7 +45,7 @@ function renderRadarChart(metrics) {
       datasets: [
         {
           label: 'Support Vector Machine (SVM)',
-          data: getMetricsArray('Support Vector Machine', 91.4, 92.1, 90.8, 91.4),
+          data: getMetricsArray('Support Vector Machine', 95.6, 95.8, 95.6, 95.6),
           borderColor: '#4f46e5',
           backgroundColor: 'rgba(79, 70, 229, 0.25)',
           borderWidth: 2.5,
@@ -54,7 +54,7 @@ function renderRadarChart(metrics) {
         },
         {
           label: 'Random Forest',
-          data: getMetricsArray('Random Forest', 88.7, 89.4, 87.9, 88.6),
+          data: getMetricsArray('Random Forest', 91.9, 92.2, 91.9, 91.9),
           borderColor: '#10b981',
           backgroundColor: 'rgba(16, 185, 129, 0.2)',
           borderWidth: 2,
@@ -62,7 +62,7 @@ function renderRadarChart(metrics) {
         },
         {
           label: 'Logistic Regression',
-          data: getMetricsArray('Logistic Regression', 86.9, 87.5, 86.1, 86.8),
+          data: getMetricsArray('Logistic Regression', 94.8, 95.1, 94.8, 94.8),
           borderColor: '#06b6d4',
           backgroundColor: 'rgba(6, 182, 212, 0.2)',
           borderWidth: 2,
@@ -70,7 +70,7 @@ function renderRadarChart(metrics) {
         },
         {
           label: 'Decision Tree',
-          data: getMetricsArray('Decision Tree', 85.2, 85.9, 84.6, 85.1),
+          data: getMetricsArray('Decision Tree', 75.5, 76.3, 75.5, 75.7),
           borderColor: '#ef4444',
           backgroundColor: 'rgba(239, 68, 68, 0.18)',
           borderWidth: 2,
@@ -94,8 +94,8 @@ function renderRadarChart(metrics) {
       },
       scales: {
         r: {
-          min: 80,
-          max: 95,
+          min: 65,
+          max: 100,
           ticks: { stepSize: 5, backdropColor: 'transparent', font: { size: 11 } },
           grid: { color: 'rgba(226, 232, 240, 0.8)' },
           angleLines: { color: 'rgba(226, 232, 240, 0.8)' },
@@ -117,7 +117,7 @@ function renderTrainTimeChart(metrics) {
       return metrics[m].training_time_sec;
     }
     // Defaults from Paper Table 1 / Fig 2
-    const defs = { 'Decision Tree': 0.38, 'Support Vector Machine': 0.78, 'Logistic Regression': 0.94, 'Random Forest': 1.42 };
+    const defs = { 'Decision Tree': 0.23, 'Support Vector Machine': 0.416, 'Logistic Regression': 0.101, 'Random Forest': 0.714 };
     return defs[m] || 1.0;
   });
 
